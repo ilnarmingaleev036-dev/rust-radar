@@ -10,3 +10,36 @@
 @media(max-width:950px){.container{width:calc(100% - 44px)}.stats{grid-template-columns:repeat(2,1fr)}.filters{flex-wrap:wrap}.filter-search{flex-basis:100%}.dd{flex:1 1 150px}.dd-btn{width:100%}.card{grid-template-columns:minmax(0,1fr) 145px 145px}.list-head{grid-template-columns:1fr 145px 145px}.about{gap:6%}}
 @media(max-width:650px){.container{width:calc(100% - 34px)}.header{height:70px}.burger{display:block}.nav{position:absolute;top:70px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 22px;background:#0c0b10;border-bottom:1px solid #ffffff18;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s}.nav--open{max-height:320px;padding-top:12px;padding-bottom:18px}.nav__link{padding:13px 0;border-bottom:1px solid #ffffff12}.nav__cta{margin-top:13px}.burger--open span:first-child{transform:translateY(7px) rotate(45deg)}.burger--open span:nth-child(2){opacity:0}.burger--open span:last-child{transform:translateY(-7px) rotate(-45deg)}.hero{min-height:730px;height:94svh}.hero__content{padding-top:90px}.hero__title{font-size:clamp(61px,16vw,105px);margin:35px 0 25px}.hero__slogan{font-size:13px}.hero__actions{flex-direction:column;gap:17px}.hero__coordinates{display:none}.orbit-one{width:115vw}.orbit-two{width:85vw}.hero__bottom{left:17px;right:17px;font-size:7px}.hero__scroll{bottom:68px}.section{padding:82px 0}.section__head{display:block;margin-bottom:30px}.section__desc{margin-top:15px}.section__title{font-size:clamp(32px,9vw,48px)}.stats{gap:8px}.stat{min-height:140px;padding:16px}.stat__label{font-size:8px}.stat strong{font-size:clamp(23px,7vw,34px)}.stat--top strong{font-size:12px;margin-top:22px}.stat__foot{font-size:7px}.wipebar{padding:13px;gap:10px}.wipebar>b{display:none}.wipebar p{font-size:10px}.server-count{margin-top:18px}.filters{padding:8px;gap:7px}.dd{flex:1 1 calc(50% - 5px);min-width:0}.dd-btn{min-width:0;font-size:9px;padding:0 8px}.chk{flex:1 1 calc(50% - 5px);padding:7px 3px;font-size:8px}.list-head{display:none}.card{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px}.name{font-size:13px}.pop{max-width:100%}.acts{justify-content:flex-start}.acts .btn.main{flex:1}.about{grid-template-columns:1fr;gap:28px}.about__copy>p{font-size:14px}.footer__inner{flex-wrap:wrap;justify-content:center;text-align:center}.footer__inner>span{width:100%;font-size:7px}.cursor{display:none}.up{right:15px;bottom:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+
+/* Catalog refinement */
+.servers-section .section__head--servers{padding-bottom:28px;border-bottom:1px solid #ffffff13;margin-bottom:24px}
+.servers-section .section__label{font-weight:800;letter-spacing:.22em}
+.servers-section .section__title{max-width:760px}
+.servers-section .section__desc{max-width:440px;font-size:13px}
+.server-count{padding:11px 14px;border:1px solid #b7ef8730;background:#b7ef8708;border-radius:4px;color:#b7ef87}
+.server-count b{color:#b7ef87}
+.filters{padding:12px;background:linear-gradient(110deg,#17141b,#101015);border-color:#ffffff20;box-shadow:0 16px 45px #0003}
+.filter-search input, .dd-btn{background:#0d0c12;border-color:#ffffff20}
+.filter-search input{font-size:11px}
+.filter-search input:focus{box-shadow:0 0 0 3px #ff765c14}
+.chk{padding:0 8px;font-size:10px}
+.chk span{transition:color .2s}
+.chk:hover span{color:var(--accent2)}
+.list-head{padding:15px 20px;color:#a49aa5;font-size:9px}
+.card{min-height:102px;border-color:#ffffff16;background:linear-gradient(110deg,#19161e 0%,#111016 70%);padding:19px 21px}
+.card:after{content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;background:var(--accent);opacity:0;transition:opacity .2s}
+.card:hover:after{opacity:1}
+.name{font-size:14px;letter-spacing:-.02em}
+.tag{font-size:9px;letter-spacing:.03em}
+.pop-t b{font:700 15px Unbounded,sans-serif;color:#f6f0f3}
+.acts .btn.main{font-weight:800;letter-spacing:.04em}
+.acts .btn.main:hover{background:#ff967e}
+.empty{padding:72px 18px;border:1px dashed #ffffff24;border-radius:6px;background:#ffffff04;font-size:11px;letter-spacing:.12em}
+@media(max-width:650px){
+ .servers-section .section__head--servers{padding-bottom:20px}
+ .server-count{display:inline-flex}
+ .card{padding:16px;border-radius:5px}
+ .name{font-size:14px}
+ .filters{box-shadow:none}
+}
