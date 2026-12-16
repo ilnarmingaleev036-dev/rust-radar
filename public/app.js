@@ -259,7 +259,7 @@
     if (updatedAt) {
       const s = Math.max(0, Math.floor((Date.now() - updatedAt) / 1000));
       const t = s < 5 ? 'обновлено только что' : `обновлено ${s} сек назад`;
-      if (t !== lastUpd) { lastUpd = t; el.updated.textContent = t; }
+      if (t !== lastUpd) { lastUpd = t; if (el.updated) el.updated.textContent = t; }
     }
     const w = wipeText(Date.now());
     if (w !== lastWipeTxt) { lastWipeTxt = w; $('wipe-txt').textContent = w; }
