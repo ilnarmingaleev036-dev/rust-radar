@@ -1,91 +1,76 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RUST RADAR — полевая система мониторинга</title>
-  <meta name="description" content="Тактический мониторинг Rust-серверов: онлайн, вайпы, карта серверов и быстрый поиск.">
-  <meta name="theme-color" content="#090c0a">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="RUST RADAR — полевая система мониторинга">
-  <meta property="og:description" content="Найди сервер. Проверь онлайн. Залетай в рейд.">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUST RADAR — найди свой сервер</title>
+<meta name="description" content="RUST RADAR — поиск серверов Rust, мониторинг онлайна и вайпов.">
+<meta name="theme-color" content="#07070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="logo" href="./" aria-label="RUST RADAR">
-        <span class="logo-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M20 20 33 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 3v34M3 20h34" stroke="currentColor" opacity=".22"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/></svg></span>
-        <span class="logo-type">RUST<span>RADAR</span></span>
-      </a>
-      <nav class="nav"><a href="#servers">СЕРВЕРЫ</a><a href="#intel">СВОДКА</a><a href="#about">О ПРОЕКТЕ</a></nav>
-      <div class="live"><i class="dot"></i><span id="updated">СВЯЗЬ УСТАНАВЛИВАЕТСЯ</span></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero wrap" id="intel">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> СИСТЕМА ПОИСКА И МОНИТОРИНГА <span class="eyebrow-code">RR / 001</span></div>
-        <h1>ТВОЙ СЛЕДУЮЩИЙ<br><span class="headline-accent">РЕЙД НАЧИНАЕТСЯ</span><br>ЗДЕСЬ<span class="period">.</span></h1>
-        <p class="hero-desc">Разведка серверов Rust в реальном времени. Смотри онлайн, отслеживай вайпы и выбирай, куда высадиться.</p>
-        <div class="hero-actions"><a class="primary-link" href="#servers">НАЙТИ СЕРВЕР <span>↘</span></a><div class="hero-note"><span class="note-icon">◉</span> ДАННЫЕ STEAM <b>·</b> ОБНОВЛЕНИЕ 60 СЕК</div></div>
-        <div class="hero-coordinates"><span>SECTOR 04 / GLOBAL</span><span>40° 43' 12.0&quot; N&nbsp;&nbsp; 73° 59' 02.4&quot; W</span></div>
-      </div>
-      <div class="radar-stage" aria-label="Анимированный радар серверов">
-        <div class="radar-label radar-label-top">SCANNING AREA <b>LIVE</b></div>
-        <div class="radar">
-          <i class="r-sweep"></i>
-          <i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i><i class="blip b4"></i><i class="blip b5"></i>
-          <span class="radar-cross cross-h"></span><span class="radar-cross cross-v"></span>
-          <span class="radar-center">RR</span>
-        </div>
-        <div class="radar-label radar-label-bottom"><span class="radar-live-dot"></span> СКАНИРОВАНИЕ АКТИВНО <span>360°</span></div>
-        <div class="radar-side-code">RUST / SURVEILLANCE / 2026</div>
-      </div>
-      <div class="hero-bottom-line"><span>НЕ ИЩИ УДАЧУ. ВЫБИРАЙ ТОЧКУ ВЫСАДКИ.</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <section class="wrap dashboard">
-      <div class="section-kicker"><span>01</span> ОБСТАНОВКА НА КАРТЕ <i></i><small>GLOBAL INTEL</small></div>
-      <div class="stats" id="stats">
-        <div class="stat stat-main"><span class="stat-l">ИГРОКОВ В СЕТИ</span><strong id="st-players">—</strong><span class="stat-foot"><i class="mini-dot"></i> LIVE PLAYER COUNT</span></div>
-        <div class="stat"><span class="stat-l">АКТИВНЫХ СЕРВЕРОВ</span><strong id="st-servers">—</strong><span class="stat-foot">SERVER DATABASE</span></div>
-        <div class="stat"><span class="stat-l">ВАЙП ЗА 24 ЧАСА</span><strong id="st-wipe">—</strong><span class="stat-foot">RECENT WIPE ACTIVITY</span></div>
-        <div class="stat stat-top"><span class="stat-l">ЛИДЕР ПО ОНЛАЙНУ</span><strong id="st-top" class="small">ОЖИДАНИЕ ДАННЫХ</strong><span class="stat-foot">MOST POPULATED</span></div>
-      </div>
-      <div class="wipebar-wrap"><div class="wipebar-icon">◷</div><div><span class="wipebar-label">СЛЕДУЮЩИЙ FORCE WIPE</span><span id="wipe-txt"></span></div><span class="wipebar-right">WIPE TRACKER</span></div>
-    </section>
-
-    <section class="wrap server-section" id="servers">
-      <div class="server-heading"><div><div class="section-kicker"><span>02</span> БАЗА СЕРВЕРОВ <i></i><small>SERVER INTELLIGENCE</small></div><h2>ВЫБЕРИ СВОЮ <span>ТОЧКУ.</span></h2><p>Фильтруй, сравнивай онлайн и подключайся в один клик.</p></div><div class="server-count"><span class="count-pulse"></span> LIVE DATABASE <b> / 100</b></div></div>
-      <div id="spark-wrap" class="spark" hidden><div class="spark-h"><span>ДИНАМИКА ОНЛАЙНА ЗА 24 ЧАСА</span><b class="spark-now" id="spark-now"></b></div><svg id="spark" preserveAspectRatio="none" role="img" aria-label="График онлайна за последние сутки"></svg></div>
-      <section class="filters" aria-label="Фильтры серверов">
-        <div class="filter-search"><span>⌕</span><input id="q" type="search" placeholder="НАЗВАНИЕ СЕРВЕРА..." maxlength="64" autocomplete="off"><kbd>⌘ K</kbd></div>
-        <select autocomplete="off" id="region" data-dd aria-label="Регион"><option value="">ВСЕ РЕГИОНЫ</option><option value="eu">ЕВРОПА</option><option value="na">СЕВЕРНАЯ АМЕРИКА</option><option value="sa">ЮЖНАЯ АМЕРИКА</option><option value="as">АЗИЯ</option><option value="oc">АВСТРАЛИЯ И ОКЕАНИЯ</option><option value="af">АФРИКА</option></select>
-        <select autocomplete="off" id="wipe" data-dd aria-label="Частота вайпов"><option value="0">ЛЮБОЙ ВАЙП</option><option value="7">НЕДЕЛЬНЫЙ</option><option value="14">РАЗ В 2 НЕДЕЛИ</option><option value="30">МЕСЯЧНЫЙ</option></select>
-        <select autocomplete="off" id="sort" data-dd aria-label="Онлайн"><option value="all">ЛЮБОЙ ОНЛАЙН</option><option value="small">ДО 200 ИГРОКОВ</option><option value="mid">200–600 ИГРОКОВ</option><option value="high">600+ ИГРОКОВ</option></select>
-        <label class="chk"><input id="favOnly" type="checkbox" autocomplete="off"><span>★ ИЗБРАННОЕ</span></label>
-        <label class="chk auto-check"><input id="auto" type="checkbox" checked autocomplete="off"><span>АВТООБНОВЛЕНИЕ</span></label>
-      </section>
-      <div id="notice" class="notice" hidden></div>
-      <div class="list-head"><span>ПОЗИЦИЯ / НАЗВАНИЕ</span><span>ИГРОКИ / СЛОТЫ</span><span>ДЕЙСТВИЕ</span></div>
-      <section id="list" class="list" aria-live="polite"></section>
-      <p id="empty" class="empty" hidden>ДАННЫЕ НЕ ОБНАРУЖЕНЫ. ИЗМЕНИ ПАРАМЕТРЫ ПОИСКА.</p>
-    </section>
-  </main>
-
-  <footer class="foot wrap" id="about"><a class="logo footer-logo" href="./"><span class="logo-mark">◉</span><span class="logo-type">RUST<span>RADAR</span></span></a><span>НЕОФИЦИАЛЬНЫЙ ИНСТРУМЕНТ СООБЩЕСТВА RUST</span><span>ДАННЫЕ: STEAM API · НЕ СВЯЗАН С FACEPUNCH STUDIOS</span></footer>
-  <div id="toast" class="toast" role="status"></div>
-  <button id="up" class="up" type="button" aria-label="Наверх" hidden>↑</button>
-  <script src="./dropdown.js"></script><script src="./radar.js"></script><script src="./app.js"></script>
-</body>
-</html>
+<canvas id="particles" aria-hidden="true"></canvas><div class="cursor" id="cursor"></div><div class="progress" id="progress"></div>
+<header class="header" id="header"><div class="container header__inner">
+<a class="logo" href="#home">rust<span>radar</span><i>®</i></a>
+<nav class="nav" id="nav"><a href="#servers" class="nav__link" data-section="servers">Серверы</a><a href="#intel" class="nav__link" data-section="intel">Статистика</a><a href="#about" class="nav__link" data-section="about">О проекте</a><a href="#servers" class="btn btn--small nav__cta">Найти сервер <b>↗</b></a></nav>
+<button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="hero" id="home">
+<div class="hero__glow"></div><div class="hero__content">
+<span class="eyebrow hero__badge"><i></i> ТВОЯ НОВАЯ ТОЧКА ВЫСАДКИ</span>
+<h1 class="hero__title"><span>RUST</span><span class="hero__title-outline">RADAR<span class="accent">.</span></span></h1>
+<p class="hero__slogan">Не трать время на поиск.<br><b>Найди сервер. Залетай. Выживай.</b></p>
+<div class="hero__actions"><a href="#servers" class="btn btn--primary">Исследовать серверы <span>↘</span></a><span class="hero__hint"><i></i> БАЗА СЕРВЕРОВ ОБНОВЛЯЕТСЯ</span></div>
+</div>
+<div class="hero__orbit orbit-one"></div><div class="hero__orbit orbit-two"></div><div class="hero__coordinates">45° 12' N&nbsp; / &nbsp;GLOBAL&nbsp; / &nbsp;RUST NETWORK</div>
+<a href="#intel" class="hero__scroll"><span>ЛИСТАЙ ВНИЗ</span><i>↓</i></a>
+<div class="hero__bottom"><span>01 — SERVER DISCOVERY</span><span>MADE FOR SURVIVORS</span></div>
+</section>
+<section class="section stats-section" id="intel"><div class="container">
+<div class="section__head"><div><span class="section__label reveal">01 / Сводка</span><h2 class="section__title reveal">СИТУАЦИЯ <span>СЕЙЧАС</span></h2></div><p class="section__desc reveal">Вся важная информация о мире Rust — в одном месте.</p></div>
+<div class="stats" id="stats">
+<div class="stat stat--featured reveal"><span class="stat__label">ИГРОКОВ В СЕТИ</span><strong id="st-players">—</strong><span class="stat__foot"><i></i> LIVE ONLINE</span></div>
+<div class="stat reveal"><span class="stat__label">АКТИВНЫХ СЕРВЕРОВ</span><strong id="st-servers">—</strong><span class="stat__foot">SERVER DATABASE</span></div>
+<div class="stat reveal"><span class="stat__label">ВАЙПОВ ЗА 24 ЧАСА</span><strong id="st-wipe">—</strong><span class="stat__foot">RECENT ACTIVITY</span></div>
+<div class="stat stat--top reveal"><span class="stat__label">СЕЙЧАС ЛИДИРУЕТ</span><strong id="st-top">ОЖИДАНИЕ</strong><span class="stat__foot">TOP SERVER</span></div>
+</div>
+<div class="wipebar reveal"><div class="wipebar__icon">◷</div><div><span>СЛЕДУЮЩИЙ FORCE WIPE</span><p id="wipe-txt">Загружаем данные…</p></div><b>WIPE TRACKER</b></div>
+</div></section>
+<section class="section servers-section" id="servers"><div class="container">
+<div class="section__head section__head--servers"><div><span class="section__label reveal">02 / Каталог</span><h2 class="section__title reveal">ВЫБИРАЙ <span>СВОЙ МИР.</span></h2><p class="section__desc reveal">От уютных PvE до жёстких monthly. Твой следующий вайп начинается здесь.</p></div><div class="server-count reveal"><i></i><span>LIVE DATABASE</span><b>/ 100</b></div></div>
+<div id="spark-wrap" class="spark" hidden><div class="spark-h"><span>ДИНАМИКА ОНЛАЙНА ЗА 24 ЧАСА</span><b class="spark-now" id="spark-now"></b></div><svg id="spark" preserveAspectRatio="none" role="img" aria-label="График онлайна за последние сутки"></svg></div>
+<div class="filters reveal" aria-label="Фильтры серверов">
+<div class="filter-search"><span>⌕</span><input id="q" type="search" placeholder="Найти сервер..." maxlength="64" autocomplete="off"><kbd>⌘ K</kbd></div>
+<select id="region" data-dd aria-label="Регион"><option value="">Все регионы</option><option value="eu">Европа</option><option value="na">Северная Америка</option><option value="sa">Южная Америка</option><option value="as">Азия</option><option value="oc">Австралия и Океания</option><option value="af">Африка</option></select>
+<select id="wipe" data-dd aria-label="Частота вайпов"><option value="0">Любой вайп</option><option value="7">Еженедельный</option><option value="14">Раз в 2 недели</option><option value="30">Месячный</option></select>
+<select id="sort" data-dd aria-label="Онлайн"><option value="all">Любой онлайн</option><option value="small">До 200 игроков</option><option value="mid">200–600 игроков</option><option value="high">600+ игроков</option></select>
+<label class="chk"><input id="favOnly" type="checkbox"><span>★ Избранное</span></label><label class="chk"><input id="auto" type="checkbox" checked><span>Автообновление</span></label>
+</div>
+<div id="notice" class="notice" hidden></div>
+<div class="list-head"><span>СЕРВЕР</span><span>ОНЛАЙН</span><span>ПОДКЛЮЧЕНИЕ</span></div>
+<section id="list" class="list" aria-live="polite"></section><p id="empty" class="empty" hidden>ПО ЭТИМ ПАРАМЕТРАМ НИЧЕГО НЕ НАЙДЕНО</p>
+</div></section>
+<section class="section about-section" id="about"><div class="container about">
+<div><span class="section__label reveal">03 / О проекте</span><h2 class="section__title reveal">МЕНЬШЕ ПОИСКА.<br><span>БОЛЬШЕ РАСТА.</span></h2></div>
+<div class="about__copy reveal"><p>RUST RADAR помогает быстро найти подходящий сервер, оценить активность игроков и не пропустить вайп.</p><div class="about__features"><div><b>01</b><span>Живой онлайн серверов</span></div><div><b>02</b><span>Поиск и удобные фильтры</span></div><div><b>03</b><span>Избранное и быстрое подключение</span></div></div><a href="#servers" class="text-link">НАЙТИ СВОЙ СЕРВЕР <span>↗</span></a></div>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer__inner"><a class="logo" href="#home">rust<span>radar</span><i>®</i></a><span>НЕОФИЦИАЛЬНЫЙ ПРОЕКТ СООБЩЕСТВА RUST</span><span>NOT AFFILIATED WITH FACEPUNCH STUDIOS</span></div></footer>
+<div id="toast" class="toast" role="status"></div><button id="up" class="up" type="button" aria-label="Наверх" hidden>↑</button>
+<script src="./dropdown.js"></script><script src="./app.js"></script>
+<script>
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const header=document.getElementById('header'),progress=document.getElementById('progress'),cursor=document.getElementById('cursor');
+function scroll(){const max=document.documentElement.scrollHeight-innerHeight;header.classList.toggle('header--scrolled',scrollY>25);progress.style.transform='scaleX('+ (max?scrollY/max:0)+')';document.getElementById('up').hidden=scrollY<500}
+addEventListener('scroll',scroll,{passive:true});scroll();
+document.getElementById('up').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');burger.onclick=()=>{const open=!nav.classList.contains('nav--open');nav.classList.toggle('nav--open',open);burger.classList.toggle('burger--open',open);burger.setAttribute('aria-expanded',String(open))};nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav--open');burger.classList.remove('burger--open');burger.setAttribute('aria-expanded','false')}));
+const items=document.querySelectorAll('.reveal');if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(x=>io.observe(x))}else items.forEach(x=>x.classList.add('visible'));
+if(fine&&!reduce){addEventListener('pointermove',e=>{cursor.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';cursor.classList.add('on');cursor.classList.toggle('hover',!!e.target.closest('a,button,input,select,.card'))},{passive:true})}
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,pts=[];function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);pts=Array.from({length:Math.min(85,Math.floor(w*h/15000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.22+.05,a:Math.random()*.5+.15}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;if(p.y< -4){p.y=h+4;p.x=Math.random()*w}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(255,111,76,'+p.a+')';ctx.fill()}if(!reduce)requestAnimationFrame(draw)}resize();if(!reduce)draw();addEventListener('resize',resize);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('q').focus()}});
+})();
+</script>
+</body></html>
