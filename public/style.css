@@ -43,3 +43,16 @@
  .name{font-size:14px}
  .filters{box-shadow:none}
 }
+
+
+/* Stronger filter typography */
+.dd-btn,
+.dd-opt,
+.filter-search input,
+.filter-search input::placeholder,
+.chk,
+select {
+  font-weight: 800;
+}
+.dd-btn { color:#f7f2f4; }
+.dd-opt { font-weight:750; }
