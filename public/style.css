@@ -196,3 +196,8 @@ body{background-color:#08090b;background-image:linear-gradient(rgba(255,255,255,
 @media(prefers-reduced-motion:reduce){
  .orbit-two,.orbit-one::after{animation:none!important}
 }
+
+@media(max-width:650px){
+  /* The second select sits in the right column; align its menu inward. */
+  .filters>.dd:nth-of-type(3) .dd-list{left:auto;right:0}
+}
