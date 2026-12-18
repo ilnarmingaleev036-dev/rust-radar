@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RUST RADAR — найди свой сервер</title>
-<meta name="description" content="RUST RADAR — поиск серверов Rust, мониторинг онлайна и вайпов.">
-<meta name="theme-color" content="#07070a">
+<meta name="description" content="RUST RADAR — тактический поиск серверов Rust. Сравнивай онлайн, регионы и вайпы, находи сервер для следующего рейда."><meta name="robots" content="index,follow,max-image-preview:large"><meta name="api-base" content=""><link rel="canonical" href="https://ilnarmingaleev036-dev.github.io/rust-radar/"><meta property="og:type" content="website"><meta property="og:title" content="RUST RADAR — найди свой сервер"><meta property="og:description" content="Тактический навигатор по серверам Rust. Онлайн, вайпы и поиск."><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
@@ -39,7 +39,7 @@
 <div class="wipebar reveal"><div class="wipebar__icon">◷</div><div><span>СЛЕДУЮЩИЙ FORCE WIPE</span><p id="wipe-txt">Загружаем данные…</p></div><b>WIPE TRACKER</b></div>
 </div></section>
 <section class="section servers-section" id="servers"><div class="container">
-<div class="section__head section__head--servers"><div><span class="section__label reveal">02 / База серверов</span><h2 class="section__title reveal">НАЙДИ СВОЙ <span>СЕРВЕР.</span></h2><p class="section__desc reveal">Сравнивай онлайн, выбирай подходящий режим и подключайся. Никакого блуждания по бесконечным спискам.</p></div><div class="server-count reveal"><i></i><span>РАДАР АКТИВЕН</span><b>● LIVE</b></div></div>
+<div class="section__head section__head--servers"><div><span class="section__label reveal">02 / База серверов</span><h2 class="section__title reveal">НАЙДИ СВОЙ <span>СЕРВЕР.</span></h2><p class="section__desc reveal">Сравнивай онлайн, выбирай подходящий режим и подключайся. Никакого блуждания по бесконечным спискам.</p></div><div class="server-count reveal"><i></i><span>РАДАР АКТИВЕН</span><b id="api-status" data-state="offline">● OFFLINE</b></div></div>
 <div id="spark-wrap" class="spark" hidden><div class="spark-h"><span>ДИНАМИКА ОНЛАЙНА ЗА 24 ЧАСА</span><b class="spark-now" id="spark-now"></b></div><svg id="spark" preserveAspectRatio="none" role="img" aria-label="График онлайна за последние сутки"></svg></div>
 <div class="filters reveal" aria-label="Фильтры серверов">
 <div class="filter-search"><span>⌕</span><input id="q" type="search" placeholder="Название сервера или режим..." maxlength="64" autocomplete="off"><kbd>⌘ K</kbd></div>
