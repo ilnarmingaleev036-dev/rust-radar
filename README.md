@@ -19,3 +19,18 @@
 4. Через пару минут сайт будет на https://rustradar.onrender.com (адрес покажет Render).
 
 Бесплатный план засыпает после простоя, первый заход после паузы грузится дольше.
+
+
+## Подключение GitHub Pages к API
+
+GitHub Pages публикует только статические файлы из `public/`, поэтому маршрут `/api/servers` не может работать на домене Pages сам по себе.
+
+1. Создай Web Service в Render из этого репозитория через Blueprint. Render прочитает `render.yaml`.
+2. В Render добавь секрет `STEAM_API_KEY` со своим ключом Steam Web API. Не добавляй ключ в GitHub или HTML.
+3. Дождись успешного деплоя и проверь адрес сервиса: открой `https://ТВОЙ-СЕРВИС.onrender.com/healthz`. Должен вернуться JSON `{"ok":true}`.
+4. Проверь `https://ТВОЙ-СЕРВИС.onrender.com/api/servers?size=5`. Ответ должен содержать массив `servers`.
+5. Скопируй реальный URL сервиса Render в атрибут `content` у `<meta name="api-base">` в `public/index.html`, например `content="https://твой-сервис.onrender.com"`, и отправь изменение в GitHub.
+
+Backend разрешает CORS только для GitHub Pages домена проекта. При необходимости список можно переопределить переменной Render `CORS_ORIGINS` (через запятую).
+
+Пока API URL не задан, интерфейс честно показывает статус OFFLINE и не подменяет отсутствие данных нулями. Это ожидаемо: live-данные не появятся до настройки Render и Steam API key.
