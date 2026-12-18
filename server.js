@@ -12,6 +12,7 @@ const path = require('path');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+const ALLOWED_ORIGINS = new Set((process.env.CORS_ORIGINS || 'https://ilnarmingaleev036-dev.github.io').split(',').map((x) => x.trim()).filter(Boolean));
 const STEAM_KEY = process.env.STEAM_API_KEY || '';
 const STEAM_URL = process.env.STEAM_API_URL ||
   'https://api.steampowered.com/IGameServersService/GetServerList/v1/';
@@ -35,7 +36,8 @@ const MIME = {
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
+    "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; " +
+    "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; " +
     "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -144,7 +146,7 @@ async function fetchCode(code) {
   u.searchParams.set('limit', '20000');
   const r = await fetch(u, {
     headers: { Accept: 'application/json', 'User-Agent': 'RustRadar/1.0' },
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) throw new Error('steam http ' + r.status);
   const body = await r.json();
@@ -196,10 +198,10 @@ async function getSnapshot(region) {
 
 async function handleServers(req, res, url) {
   const ip = clientIp(req);
-  if (limited(ip)) return json(res, 429, { error: 'Too many requests' }, { 'Retry-After': '60' });
+  if (limited(ip)) return apiJson(req, res, 429, { error: 'Too many requests' }, { 'Retry-After': '60' });
 
   if (!STEAM_KEY && !process.env.STEAM_API_URL) {
-    return json(res, 503, { error: 'STEAM_API_KEY is not configured' });
+    return apiJson(req, res, 503, { error: 'STEAM_API_KEY is not configured' });
   }
 
   const q = (url.searchParams.get('q') || '').slice(0, 64).toLowerCase();
@@ -235,10 +237,20 @@ async function handleServers(req, res, url) {
       servers: list.length, players, wipes24,
       top: list[0] ? { name: list[0].name, players: list[0].players } : null,
     };
-    return json(res, 200, { updated: snap.t, total: snap.list.length, stats, history, servers: list.slice(0, size) });
+    return apiJson(req, res, 200, { updated: snap.t, total: snap.list.length, stats, history, servers: list.slice(0, size) });
   } catch (e) {
-    return json(res, 502, { error: 'Upstream unavailable' });
+    return apiJson(req, res, 502, { error: 'Upstream unavailable' });
   }
+}
+
+
+function corsHeaders(req) {
+  const origin = String(req.headers.origin || '');
+  if (!ALLOWED_ORIGINS.has(origin)) return {};
+  return { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' };
+}
+function apiJson(req, res, code, obj, extra = {}) {
+  return json(res, code, obj, { ...corsHeaders(req), ...extra });
 }
 
 /* ---------- helpers ---------- */
@@ -285,7 +297,8 @@ function notFound(res) {
 
 /* ---------- server ---------- */
 const server = http.createServer({ maxHeaderSize: 8192 }, (req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
+  const isOptions = req.method === 'OPTIONS';
+  if (req.method !== 'GET' && req.method !== 'HEAD' && !isOptions) {
     res.writeHead(405, { Allow: 'GET, HEAD', ...SECURITY_HEADERS });
     return res.end();
   }
@@ -298,6 +311,17 @@ const server = http.createServer({ maxHeaderSize: 8192 }, (req, res) => {
   catch { return notFound(res); }
 
   if (url.pathname === '/healthz') return json(res, 200, { ok: true });
+
+  if (url.pathname === '/api/servers' && isOptions) {
+    const cors = corsHeaders(req);
+    if (!cors['Access-Control-Allow-Origin']) {
+      res.writeHead(403, { ...SECURITY_HEADERS });
+      return res.end();
+    }
+    res.writeHead(204, { ...SECURITY_HEADERS, ...cors, 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' });
+    return res.end();
+  }
+  if (isOptions) { res.writeHead(204, SECURITY_HEADERS); return res.end(); }
 
   // За прокси хостинга: http -> https
   if (TRUST_PROXY && req.headers['x-forwarded-proto'] === 'http') {
@@ -317,7 +341,7 @@ const server = http.createServer({ maxHeaderSize: 8192 }, (req, res) => {
 });
 
 server.headersTimeout = 10000;
-server.requestTimeout = 15000;
+server.requestTimeout = 30000;
 server.keepAliveTimeout = 5000;
 server.maxHeadersCount = 50;
 server.maxRequestsPerSocket = 100;
