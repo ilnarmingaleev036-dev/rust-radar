@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ilnarmingaleev036-dev.github.io/rust-radar/sitemap.xml
