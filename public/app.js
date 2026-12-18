@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const $ = (id) => document.getElementById(id);
-  const API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').trim().replace(/\\/$/, '');
+  const API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').trim().replace(/\/$/, '');
   const el = { q: $('q'), region: $('region'), wipe: $('wipe'), sort: $('sort'),
     favOnly: $('favOnly'), auto: $('auto'), list: $('list'), empty: $('empty'),
     notice: $('notice'), updated: $('updated'), toast: $('toast'), apiStatus: $('api-status'), heroHint: document.querySelector('.hero__hint') };
