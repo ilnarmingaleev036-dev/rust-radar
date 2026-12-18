@@ -92,7 +92,7 @@
       wrap.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       const r = list.getBoundingClientRect();
-      if (r.right > window.innerWidth - 8) list.classList.add('right');
+      if (r.right > document.documentElement.clientWidth - 8) list.classList.add('right');
       highlight(sel.selectedIndex);
       list.focus({ preventScroll: true });
     }
