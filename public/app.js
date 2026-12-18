@@ -1,9 +1,10 @@
 'use strict';
 (() => {
   const $ = (id) => document.getElementById(id);
+  const API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').trim().replace(/\\/$/, '');
   const el = { q: $('q'), region: $('region'), wipe: $('wipe'), sort: $('sort'),
     favOnly: $('favOnly'), auto: $('auto'), list: $('list'), empty: $('empty'),
-    notice: $('notice'), updated: $('updated'), toast: $('toast') };
+    notice: $('notice'), updated: $('updated'), toast: $('toast'), apiStatus: $('api-status'), heroHint: document.querySelector('.hero__hint') };
 
   let servers = [];
   let updatedAt = 0;
@@ -51,6 +52,19 @@
   let loadedOnce = false;
   let failed = false;
   let stats = null;
+  let retryDelay = 60 * 1000;
+  let retryTimer = null;
+
+  function setApiState(state) {
+    if (el.apiStatus) { el.apiStatus.textContent = state; el.apiStatus.dataset.state = state.toLowerCase(); }
+    if (el.heroHint) el.heroHint.lastChild.textContent = state === '● LIVE' ? ' БАЗА СЕРВЕРОВ ОБНОВЛЯЕТСЯ' : ' API НЕ ПОДКЛЮЧЁН';
+  }
+  function scheduleRetry() {
+    clearTimeout(retryTimer);
+    if (!API_BASE || !el.auto.checked) return;
+    retryTimer = setTimeout(() => { if (!document.hidden) load(false); }, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 15 * 60 * 1000);
+  }
 
   function buildQuery() {
     const p = new URLSearchParams({ size: '100' });
@@ -73,9 +87,17 @@
     }
 
     const query = buildQuery();
+    if (!API_BASE) {
+      servers = []; stats = null; failed = true; loadedOnce = true;
+      el.notice.hidden = false;
+      el.notice.textContent = 'Сервис данных не подключён. Настрой API на Render, чтобы загрузить список серверов.';
+      setApiState('● OFFLINE');
+      render(animate);
+      return;
+    }
     if (!loadedOnce) skeleton();
     try {
-      const r = await fetch('/api/servers?' + query, { signal: ctrl.signal });
+      const r = await fetch(API_BASE + '/api/servers?' + query, { signal: ctrl.signal });
       if (!r.ok) throw new Error(String(r.status));
       const data = await r.json();
       servers = Array.isArray(data.servers) ? data.servers : [];
@@ -84,13 +106,18 @@
       updatedAt = data.updated || Date.now();
       loadedQuery = query;
       failed = false;
+      retryDelay = 60 * 1000;
+      clearTimeout(retryTimer);
+      setApiState('● LIVE');
       el.notice.hidden = true;
     } catch (e) {
       if (e.name === 'AbortError') return;
       failed = true;
       if (loadedQuery !== query) { servers = []; stats = null; }   // не показываем список от других фильтров
       el.notice.hidden = false;
-      el.notice.textContent = 'Не удалось получить данные. Повторю попытку автоматически.';
+      el.notice.textContent = 'Сервис данных временно недоступен. Повторная проверка будет выполнена автоматически.';
+      setApiState('● OFFLINE');
+      scheduleRetry();
     }
     loadedOnce = true;
     render(animate);
@@ -208,7 +235,7 @@
 
   function emptyText() {
     if (el.favOnly.checked && !favs.size) return 'В избранном пока пусто. Нажми ★ у сервера.';
-    if (failed && !servers.length) return 'Данные пока недоступны, повторяю попытку…';
+    if (failed && !servers.length) return 'Список серверов появится после подключения API.';
     return 'Ничего не найдено. Попробуй изменить фильтры.';
   }
 
@@ -218,6 +245,12 @@
     el.empty.hidden = a.length > 0;
     el.empty.textContent = emptyText();
 
+    if (failed && !stats) {
+      ['st-players', 'st-servers', 'st-wipe'].forEach((id) => { const node = $(id); if (node) node.textContent = '—'; });
+      $('st-top').textContent = 'API OFFLINE';
+      tick();
+      return;
+    }
     const st = stats && !el.favOnly.checked ? stats : {
       servers: a.length,
       players: a.reduce((n, s) => n + s.players, 0),
@@ -291,8 +324,8 @@
   el.favOnly.addEventListener('change', () => load(true));
 
   setInterval(tick, 1000);
-  setInterval(() => { if (el.auto.checked && !document.hidden) load(false); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && el.auto.checked) load(false); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && el.auto.checked && API_BASE) load(false); });
+  el.auto.addEventListener('change', () => { if (el.auto.checked && API_BASE) load(false); else clearTimeout(retryTimer); });
 
   tick();
   load(true);
