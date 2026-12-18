@@ -1,0 +1,35 @@
+name: Validate Rust Radar
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check public/app.js
+          node --check public/dropdown.js
+          node --check public/radar.js
+      - name: Check HTML inline scripts and local anchors
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('public/index.html', 'utf8');
+          for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(script);
+          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+          if (new Set(ids).size !== ids.length) throw new Error('Duplicate HTML id');
+          for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) {
+            if (!ids.includes(href)) throw new Error('Broken anchor: #' + href);
+          }
+          console.log('HTML scripts, IDs and anchors OK');
+          NODE
