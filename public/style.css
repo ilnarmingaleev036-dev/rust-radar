@@ -201,3 +201,19 @@ body{background-color:#08090b;background-image:linear-gradient(rgba(255,255,255,
   /* The second select sits in the right column; align its menu inward. */
   .filters>.dd:nth-of-type(3) .dd-list{left:auto;right:0}
 }
+
+
+/* Fix: keep radar decoration behind the hero content and within the viewport. */
+.hero{isolation:isolate;overflow:hidden}
+.hero__content{position:relative;z-index:3;min-width:0}
+.hero__orbit{pointer-events:none;max-width:calc(100vw - 36px)}
+.hero__glow{pointer-events:none}
+@media(max-width:850px){
+ .hero__content{width:100%;padding-left:24px;padding-right:24px}
+ .hero__orbit{max-width:88vw}
+}
+@media(max-width:650px){
+ .hero__content{padding-left:18px;padding-right:18px}
+ .hero__title{max-width:100%;overflow-wrap:normal;word-break:normal}
+ .hero__orbit{max-width:88vw}
+}
