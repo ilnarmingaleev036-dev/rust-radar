@@ -56,7 +56,7 @@
   let retryTimer = null;
 
   function setApiState(state) {
-    if (el.apiStatus) { el.apiStatus.textContent = state; el.apiStatus.dataset.state = state.toLowerCase(); }
+    if (el.apiStatus) { el.apiStatus.textContent = state; el.apiStatus.dataset.state = state === '● LIVE' ? 'live' : 'offline'; }
     if (el.heroHint) el.heroHint.lastChild.textContent = state === '● LIVE' ? ' БАЗА СЕРВЕРОВ ОБНОВЛЯЕТСЯ' : ' API НЕ ПОДКЛЮЧЁН';
   }
   function scheduleRetry() {
