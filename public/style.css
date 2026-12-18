@@ -124,3 +124,75 @@ select {
   .btn:hover,.stat:hover,.card:hover{transform:none}
   .card:hover:before,.card:hover:after{opacity:0}
 }
+
+
+/* RUST RADAR / tactical command interface */
+:root{--bg:#08090b;--panel:#111316;--panel2:#171a1e;--line:#34383d;--muted:#92979c;--text:#f2f1ed;--accent:#ff6848;--accent2:#ffb08d;--green:#c0e18b}
+body{background-color:#08090b;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),radial-gradient(ellipse at 82% 18%,rgba(255,88,55,.10),transparent 36%),radial-gradient(ellipse at 12% 72%,rgba(88,103,112,.08),transparent 32%);background-size:64px 64px,64px 64px,auto,auto}
+.header{background:linear-gradient(180deg,rgba(8,9,11,.86),rgba(8,9,11,.32))}
+.header--scrolled{background:rgba(8,9,11,.94);border-color:#ffffff18}
+.logo{letter-spacing:-.09em}
+.logo span{color:var(--accent)}
+.hero{min-height:820px;height:min(960px,100svh);justify-content:flex-start;text-align:left;background:radial-gradient(ellipse at 82% 52%,rgba(255,91,58,.09),transparent 36%),linear-gradient(115deg,#090a0c 0%,#0b0c0e 52%,#111012 100%)}
+.hero__content{width:min(1220px,100%);margin:0 auto;padding:125px 32px 95px;text-align:left}
+.hero__badge{border-radius:3px;background:rgba(255,255,255,.035);border-color:rgba(255,104,72,.25);font-weight:800}
+.hero__title{font-size:clamp(76px,10.5vw,154px);line-height:.91;letter-spacing:-.105em;margin:34px 0 28px}
+.hero__title-outline{-webkit-text-stroke:1px rgba(245,239,235,.78)}
+.hero__slogan{font-size:clamp(15px,1.45vw,19px);max-width:470px}
+.hero__actions{justify-content:flex-start;gap:22px}
+.hero__glow{left:auto;right:5%;top:50%;width:min(52vw,720px);height:min(52vw,720px);background:radial-gradient(circle,rgba(255,93,57,.16),rgba(255,93,57,.04) 42%,transparent 70%);filter:blur(48px)}
+.hero__orbit{left:auto;right:7%;top:50%;transform:translateY(-50%);border-color:rgba(255,122,87,.18)}
+.orbit-one{width:min(51vw,690px);border-style:solid}
+.orbit-two{width:min(37vw,500px);border-style:dashed;animation:rotateRadar 48s linear infinite}
+@keyframes rotateRadar{to{transform:translateY(-50%) rotate(360deg)}}
+.orbit-one::before,.orbit-two::before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:rgba(255,255,255,.12)}
+.orbit-one::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 280deg,rgba(255,104,72,.02) 320deg,rgba(255,104,72,.25) 355deg,rgba(255,104,72,.03) 360deg);mask:radial-gradient(circle,transparent 0 8%,#000 9% 100%);animation:radarSweep 9s linear infinite}
+@keyframes radarSweep{to{transform:rotate(360deg)}}
+.hero__coordinates{right:2.5%;color:#81716d}
+.hero__scroll{left:32px;right:auto}
+.hero__bottom{left:32px;right:32px}
+.section__title{letter-spacing:-.075em}
+.section__title span{color:var(--accent)}
+.stat{border-radius:3px;background:linear-gradient(145deg,#17191c,#0d0e10);border-color:#ffffff16}
+.stat--featured{background:linear-gradient(145deg,#2b1714,#111012);border-color:#ff684855}
+.wipebar{border-radius:3px;background:linear-gradient(100deg,rgba(255,104,72,.1),rgba(255,104,72,.025));border-color:#ff684844}
+.servers-section{background:linear-gradient(180deg,#0b0d0f,#090a0c 60%,#0d0d0f)}
+.server-count{border-radius:2px}
+.filters{border-radius:3px}
+.dd{border-radius:2px}
+.card{border-radius:3px}
+.empty{border-radius:3px}
+.footer{background:#08090b}
+#api-status[data-state="offline"]{color:#ff8069}
+.server-count:has(#api-status[data-state="offline"]){border-color:#ff684844;background:#ff68480b}
+.notice{border:1px solid #ff684855;background:#ff68480c;color:#ffb39d;padding:14px 16px;margin:12px 0;font-size:12px;line-height:1.6}
+@media(max-width:850px){
+ .hero{min-height:760px;height:auto}
+ .hero__content{padding:130px 28px 110px}
+ .hero__title{font-size:clamp(68px,12vw,112px)}
+ .hero__orbit{right:-12%}
+ .orbit-one{width:64vw}
+ .orbit-two{width:46vw}
+}
+@media(max-width:650px){
+ .nav.nav--open{max-height:360px!important;padding-top:12px!important;padding-bottom:18px!important;overflow:visible}
+ .hero{min-height:760px;height:auto;justify-content:center;text-align:center}
+ .hero__content{width:100%;padding:125px 18px 125px;text-align:center}
+ .hero__title{font-size:clamp(58px,15vw,88px);margin:30px 0 24px}
+ .hero__slogan{margin-inline:auto;font-size:13px}
+ .hero__actions{justify-content:center;flex-direction:column;gap:14px}
+ .hero__hint{justify-content:center}
+ .hero__glow{width:95vw;height:95vw;right:auto;left:50%;top:44%;transform:translate(-50%,-50%);filter:blur(42px)}
+ .hero__orbit{left:50%;right:auto;top:43%;transform:translate(-50%,-50%);opacity:.5}
+ .orbit-one{width:88vw}
+ .orbit-two{width:64vw;animation:rotate 48s linear infinite}
+ .orbit-one::after{animation:radarSweep 14s linear infinite}
+ .hero__scroll{left:50%;right:auto;transform:translateX(-50%);bottom:70px;white-space:nowrap}
+ .hero__coordinates{display:none}
+ .hero__bottom{left:14px;right:14px;font-size:7px}
+ .stat{min-width:0}
+ .server-count{max-width:max-content}
+}
+@media(prefers-reduced-motion:reduce){
+ .orbit-two,.orbit-one::after{animation:none!important}
+}
